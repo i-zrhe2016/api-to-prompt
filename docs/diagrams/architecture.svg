@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
+<title id="title">按需迁移的 Prompt 驱动开发流程</title>
+<desc id="desc">只处理本次改动。未覆盖时提取或新建，需求变化时局部修订，已有规则足够时直接复用。前两种情形由可信环境确认的 Astra 6.3 写入，其他模型仅提供草稿。开发模型读取生效规则，实现并验证前后端，失败只修代码。</desc>
+<defs>
+  <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5 1 9Z" fill="#617387"/></marker>
+  <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5 1 9Z" fill="#087866"/></marker>
+  <style>
+    text {font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;fill:#182e43}
+    .h{font-size:30px;font-weight:700}.b{font-size:21px;font-weight:700}.s{font-size:17px;fill:#475e73}
+    .step{font:bold 15px ui-monospace,monospace;letter-spacing:1px;fill:#087866}
+    .teal{fill:#086d5c}.white{fill:#fff}.note{font-size:16px;fill:#785122}
+    .edge{fill:none;stroke:#617387;stroke-width:2;stroke-linejoin:round;marker-end:url(#tip)}
+  </style>
+</defs>
+<rect x="1" y="1" width="1118" height="608" rx="22" fill="#f6f8fb" stroke="#d6e0e8"/>
+<text x="38" y="54" class="h">本次改到哪里，Prompt 就覆盖到哪里</text>
+<text x="1080" y="49" text-anchor="end" class="step">API TO PROMPT</text>
+<path d="M38 82H1082" stroke="#d6e0e8"/>
+<text x="38" y="122" class="step">01</text><text x="75" y="122" class="b">确定范围</text>
+<text x="298" y="122" class="step">02</text><text x="335" y="122" class="b">检查已有规则</text>
+<text x="620" y="122" class="step">03</text><text x="657" y="122" class="b">按需写入</text>
+<text x="886" y="122" class="step">04</text><text x="923" y="122" class="b">开发与验收</text>
+<g fill="white" stroke="#cedae4" stroke-width="1.5">
+  <rect x="38" y="218" width="202" height="200" rx="15"/>
+  <rect x="298" y="153" width="258" height="92" rx="13"/>
+  <rect x="298" y="272" width="258" height="92" rx="13"/>
+  <rect x="298" y="391" width="258" height="92" rx="13"/>
+  <rect x="886" y="272" width="196" height="92" rx="13"/>
+  <rect x="886" y="391" width="196" height="92" rx="13"/>
+</g>
+<rect x="620" y="153" width="208" height="211" rx="15" fill="#def4ec" stroke="#86c6b6" stroke-width="1.5"/>
+<rect x="886" y="153" width="196" height="92" rx="13" fill="#123d43"/>
+<g class="edge">
+  <path d="M240 318H295"/><path d="M268 318V199H295"/><path d="M268 318V437H295"/>
+  <path d="M556 199H617"/><path d="M556 318H617"/>
+  <path d="M828 199H883"/><path d="M984 245V269"/><path d="M984 364V388"/>
+  <path d="M1052 391V364" stroke-dasharray="4 3"/>
+</g>
+<path d="M556 437H856V224H883" fill="none" stroke="#087866" stroke-width="2.5" marker-end="url(#green)"/>
+<g text-anchor="middle">
+  <g fill="none" stroke="#087866" stroke-width="2.5" stroke-linecap="round">
+    <rect x="117" y="247" width="44" height="32" rx="5"/><path d="M117 257H161M128 267H137M145 267H150M131 286H147"/>
+  </g>
+  <text x="139" y="324" class="b">本次功能</text>
+  <text x="139" y="358" class="s">沿用户操作追踪</text>
+  <text x="139" y="385" class="s">页面、接口与数据</text>
+  <text x="427" y="190" class="b">首次涉及或部分缺失</text>
+  <text x="427" y="220" class="s">提取现状，补齐本次需求</text>
+  <text x="427" y="309" class="b">已有规则需要变更</text>
+  <text x="427" y="339" class="s">只改相关条款与验收条件</text>
+  <text x="427" y="428" class="b">现有规则已足够</text>
+  <text x="427" y="458" class="s">修复偏差或等价重构</text>
+  <g fill="none" stroke="#087866" stroke-width="2.8" stroke-linecap="round">
+    <rect x="710" y="209" width="28" height="23" rx="4"/><path d="M715 209V202a9 9 0 0 1 18 0V209M724 218V223"/>
+  </g>
+  <text x="724" y="274" class="b teal">Astra 6.3</text>
+  <text x="724" y="307" class="s teal">宿主确认模型身份</text>
+  <text x="724" y="333" class="s teal">写入目标规则</text>
+  <text x="704" y="422" class="s teal">直接复用，无需写入</text>
+  <text x="984" y="190" class="b white">生效 Prompt</text>
+  <text x="984" y="220" class="s" style="fill:#c9e8e2">开发时只读</text>
+  <text x="984" y="309" class="b">前后端实现</text>
+  <text x="984" y="339" class="s">任意开发模型</text>
+  <text x="984" y="428" class="b">按规则验收</text>
+  <text x="984" y="458" class="s">有偏差就修复代码</text>
+</g>
+<rect x="38" y="518" width="1044" height="61" rx="12" fill="#fff3df" stroke="#f2dbb7"/>
+<circle cx="71" cy="548" r="10" stroke="#a36920" fill="none" stroke-width="2"/>
+<path d="M71 542V549M71 553V554" stroke="#a36920" stroke-width="2.5" stroke-linecap="round"/>
+<text x="94" y="555" class="note">需要写入但身份未通过验证时，只在对话中提供草稿。依赖新规则的开发暂停，其他已覆盖的任务可继续。</text>
+</svg>
