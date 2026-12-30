@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
 <title id="title">按需迁移的 Prompt 驱动开发流程</title>
-<desc id="desc">只处理本次改动。未覆盖时提取或新建，需求变化时局部修订，已有规则足够时直接复用。前两种情形由可信环境确认的 Astra 6.3 写入，其他模型仅提供草稿。开发模型读取生效规则，实现并验证前后端，失败只修代码。</desc>
+<desc id="desc">只处理本次改动。未覆盖时提取或新建，需求变化时局部修订，已有规则足够时直接复用。模型锁仅允许可信宿主验证的 Astra 6.3 或 Claude Sonnet 系列写入，其他模型仅提供草稿。开发模型读取生效规则，实现并验证前后端，失败只修代码。</desc>
 <defs>
   <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5 1 9Z" fill="#617387"/></marker>
   <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5 1 9Z" fill="#087866"/></marker>
@@ -18,7 +18,7 @@
 <path d="M38 82H1082" stroke="#d6e0e8"/>
 <text x="38" y="122" class="step">01</text><text x="75" y="122" class="b">确定范围</text>
 <text x="298" y="122" class="step">02</text><text x="335" y="122" class="b">检查已有规则</text>
-<text x="620" y="122" class="step">03</text><text x="657" y="122" class="b">按需写入</text>
+<text x="620" y="122" class="step">03</text><text x="657" y="122" class="b">检查模型锁</text>
 <text x="886" y="122" class="step">04</text><text x="923" y="122" class="b">开发与验收</text>
 <g fill="white" stroke="#cedae4" stroke-width="1.5">
   <rect x="38" y="218" width="202" height="200" rx="15"/>
@@ -53,9 +53,9 @@
   <g fill="none" stroke="#087866" stroke-width="2.8" stroke-linecap="round">
     <rect x="710" y="209" width="28" height="23" rx="4"/><path d="M715 209V202a9 9 0 0 1 18 0V209M724 218V223"/>
   </g>
-  <text x="724" y="274" class="b teal">Astra 6.3</text>
-  <text x="724" y="307" class="s teal">宿主确认模型身份</text>
-  <text x="724" y="333" class="s teal">写入目标规则</text>
+  <text x="724" y="268" class="b teal">Astra 6.3</text>
+  <text x="724" y="298" class="b teal">或 Claude Sonnet</text>
+  <text x="724" y="335" class="s teal">宿主验证后按需写入</text>
   <text x="704" y="422" class="s teal">直接复用，无需写入</text>
   <text x="984" y="190" class="b white">生效 Prompt</text>
   <text x="984" y="220" class="s" style="fill:#c9e8e2">开发时只读</text>
@@ -67,5 +67,5 @@
 <rect x="38" y="518" width="1044" height="61" rx="12" fill="#fff3df" stroke="#f2dbb7"/>
 <circle cx="71" cy="548" r="10" stroke="#a36920" fill="none" stroke-width="2"/>
 <path d="M71 542V549M71 553V554" stroke="#a36920" stroke-width="2.5" stroke-linecap="round"/>
-<text x="94" y="555" class="note">需要写入但身份未通过验证时，只在对话中提供草稿。依赖新规则的开发暂停，其他已覆盖的任务可继续。</text>
+<text x="94" y="555" class="note">切换模型后须重新验证。未获写权限时，只在对话中提供草稿。依赖新规则的开发暂停，其他已覆盖的任务可继续。</text>
 </svg>
