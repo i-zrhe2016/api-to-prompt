@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610" role="img" aria-labelledby="title desc">
-<title id="title">按需迁移的 Prompt 驱动开发流程</title>
-<desc id="desc">只处理本次改动。未覆盖时提取或新建，需求变化时局部修订，已有规则足够时直接复用。模型锁仅允许可信宿主验证的 Astra 6.3 或 Claude Sonnet 系列写入，其他模型仅提供草稿。开发模型读取生效规则，实现并验证前后端，失败只修代码。</desc>
+<title id="title">从需求访谈到 Spec 验收</title>
+<desc id="desc">只处理本次改动。按需深度访谈，起草并简化标准 Spec，已有规则足够时直接复用。模型锁仅允许可信宿主验证的 Astra 6.3 或 Claude Sonnet 系列写入，其他模型仅提供草稿。开发模型读取生效规则，实现并验证前后端，失败只修代码。</desc>
 <defs>
   <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5 1 9Z" fill="#617387"/></marker>
   <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5 1 9Z" fill="#087866"/></marker>
@@ -13,12 +13,12 @@
   </style>
 </defs>
 <rect x="1" y="1" width="1118" height="608" rx="22" fill="#f6f8fb" stroke="#d6e0e8"/>
-<text x="38" y="54" class="h">本次改到哪里，Prompt 就覆盖到哪里</text>
+<text x="38" y="54" class="h">本次改到哪里，Spec 就覆盖到哪里</text>
 <text x="1080" y="49" text-anchor="end" class="step">API TO PROMPT</text>
 <path d="M38 82H1082" stroke="#d6e0e8"/>
 <text x="38" y="122" class="step">01</text><text x="75" y="122" class="b">确定范围</text>
-<text x="298" y="122" class="step">02</text><text x="335" y="122" class="b">检查已有规则</text>
-<text x="620" y="122" class="step">03</text><text x="657" y="122" class="b">检查模型锁</text>
+<text x="298" y="122" class="step">02</text><text x="335" y="122" class="b">按需访谈与起草</text>
+<text x="620" y="122" class="step">03</text><text x="657" y="122" class="b">简化与模型锁</text>
 <text x="886" y="122" class="step">04</text><text x="923" y="122" class="b">开发与验收</text>
 <g fill="white" stroke="#cedae4" stroke-width="1.5">
   <rect x="38" y="218" width="202" height="200" rx="15"/>
@@ -45,9 +45,9 @@
   <text x="139" y="358" class="s">沿用户操作追踪</text>
   <text x="139" y="385" class="s">页面、接口与数据</text>
   <text x="427" y="190" class="b">首次涉及或部分缺失</text>
-  <text x="427" y="220" class="s">提取现状，补齐本次需求</text>
+  <text x="427" y="220" class="s">澄清目标，起草标准 Spec</text>
   <text x="427" y="309" class="b">已有规则需要变更</text>
-  <text x="427" y="339" class="s">只改相关条款与验收条件</text>
+  <text x="427" y="339" class="s">只修订受影响的条款</text>
   <text x="427" y="428" class="b">现有规则已足够</text>
   <text x="427" y="458" class="s">修复偏差或等价重构</text>
   <g fill="none" stroke="#087866" stroke-width="2.8" stroke-linecap="round">
@@ -57,15 +57,15 @@
   <text x="724" y="298" class="b teal">或 Claude Sonnet</text>
   <text x="724" y="335" class="s teal">宿主验证后按需写入</text>
   <text x="704" y="422" class="s teal">直接复用，无需写入</text>
-  <text x="984" y="190" class="b white">生效 Prompt</text>
+  <text x="984" y="190" class="b white">生效 Spec</text>
   <text x="984" y="220" class="s" style="fill:#c9e8e2">开发时只读</text>
   <text x="984" y="309" class="b">前后端实现</text>
   <text x="984" y="339" class="s">任意开发模型</text>
-  <text x="984" y="428" class="b">按规则验收</text>
+  <text x="984" y="428" class="b">按验收条件验证</text>
   <text x="984" y="458" class="s">有偏差就修复代码</text>
 </g>
 <rect x="38" y="518" width="1044" height="61" rx="12" fill="#fff3df" stroke="#f2dbb7"/>
 <circle cx="71" cy="548" r="10" stroke="#a36920" fill="none" stroke-width="2"/>
 <path d="M71 542V549M71 553V554" stroke="#a36920" stroke-width="2.5" stroke-linecap="round"/>
-<text x="94" y="555" class="note">切换模型后须重新验证。未获写权限时，只在对话中提供草稿。依赖新规则的开发暂停，其他已覆盖的任务可继续。</text>
+<text x="94" y="555" class="note">需求不清时先深入访谈。只简化新增或变更的需求，访谈后确认再写入。未获写权限时只提供草稿，切换模型须重新验证。</text>
 </svg>
